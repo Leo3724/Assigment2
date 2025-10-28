@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sum25vietnxse184785.controller.SonyProductController"
+            stylesheets="./style/product.css">
+
+    <top>
+        <VBox styleClass="header-container">
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Label text="Sony Product Management" styleClass="header-title" HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnLogout" text="Logout" onAction="#handleLogout" styleClass="btn-logout"/>
+            </HBox>
+            <Label fx:id="lblWelcome" styleClass="welcome-text"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10" styleClass="table-container">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <Label text="Product List" styleClass="section-title"/>
+
+            <TableView fx:id="tblProducts" styleClass="product-table">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="60" styleClass="col-id"/>
+                    <TableColumn fx:id="colName" text="Product Name" prefWidth="200" styleClass="col-name"/>
+                    <TableColumn fx:id="colPrice" text="Price (VND)" prefWidth="120" styleClass="col-price"/>
+                    <TableColumn fx:id="colStock" text="Stock" prefWidth="100" styleClass="col-stock"/>
+                    <TableColumn fx:id="colCategory" text="Category" prefWidth="150" styleClass="col-category"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+
+            <Label fx:id="lblError" styleClass="error-label"/>
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox spacing="15" styleClass="form-container">
+            <padding>
+                <Insets top="20" right="15" bottom="20" left="15"/>
+            </padding>
+
+            <Label text="Product Details" styleClass="section-title"/>
+
+            <GridPane hgap="15" vgap="12" styleClass="form-grid">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" minWidth="100"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="200"/>
+                </columnConstraints>
+
+
+                <Label text="Product Name:" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="form-label"/>
+                <TextField fx:id="txtName" promptText="Enter product name (5-50 characters)"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="form-input"/>
+
+
+                <Label text="Price:" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="form-label"/>
+                <TextField fx:id="txtPrice" promptText="Enter price (> 100)"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="form-input"/>
+
+
+                <Label text="Stock:" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="form-label"/>
+                <TextField fx:id="txtStock" promptText="Enter stock (1-999)"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="form-input"/>
+
+
+                <Label text="Category:" GridPane.rowIndex="3" GridPane.columnIndex="0" styleClass="form-label"/>
+                <ComboBox fx:id="cboCategory" promptText="Select category"
+                          GridPane.rowIndex="3" GridPane.columnIndex="1" styleClass="form-combobox" maxWidth="Infinity"/>
+            </GridPane>
+
+
+            <HBox spacing="15" alignment="CENTER" styleClass="button-container">
+                <Button fx:id="btnAdd" text="Add Product" onAction="#onAddProduct" styleClass="btn-add"/>
+                <Button fx:id="btnUpdate" text="Update Product" onAction="#onUpdateProduct" styleClass="btn-update"/>
+                <Button fx:id="btnDelete" text="Delete Product" onAction="#onDeleteProduct" styleClass="btn-delete"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Clear Form" onAction="#clearForm" styleClass="btn-clear"/>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.effect.DropShadow?>
+
+<VBox alignment="CENTER" prefHeight="600.0" prefWidth="450.0" spacing="25.0"
+      style="-fx-background-color: linear-gradient(to bottom, #ffffff, #f8f9fa);"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="sum25vietnxse184785.controller.LoginController">
+
+    <padding>
+        <Insets top="40" right="50" bottom="40" left="50"/>
+    </padding>
+
+    <!-- Header -->
+    <Label text="ĐĂNG NHẬP"
+           style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #FF6600; -fx-letter-spacing: 2;"/>
+
+    <Label text="Chào mừng bạn quay trở lại"
+           style="-fx-font-size: 14px; -fx-text-fill: #6c757d;"/>
+
+    <!-- Phone Field -->
+    <VBox spacing="8.0">
+        <Label text="SỐ ĐIỆN THOẠI"
+               style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #495057;"/>
+        <TextField fx:id="txtPhone"
+                   promptText="Nhập số điện thoại"
+                   style="-fx-background-color: white;
+                          -fx-border-color: #e0e0e0;
+                          -fx-border-width: 1.5;
+                          -fx-border-radius: 10;
+                          -fx-background-radius: 10;
+                          -fx-padding: 12 15 12 15;
+                          -fx-font-size: 14px;">
+            <effect>
+                <DropShadow radius="5" offsetY="2" color="#00000010"/>
+            </effect>
+        </TextField>
+    </VBox>
+
+    <!-- Password Field -->
+    <VBox spacing="8.0">
+        <Label text="MẬT KHẨU"
+               style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #495057;"/>
+        <PasswordField fx:id="txtPassword"
+                       promptText="Nhập mật khẩu"
+                       style="-fx-background-color: white;
+                              -fx-border-color: #e0e0e0;
+                              -fx-border-width: 1.5;
+                              -fx-border-radius: 10;
+                              -fx-background-radius: 10;
+                              -fx-padding: 12 15 12 15;
+                              -fx-font-size: 14px;">
+            <effect>
+                <DropShadow radius="5" offsetY="2" color="#00000010"/>
+            </effect>
+        </PasswordField>
+    </VBox>
+
+    <!-- Error Message -->
+    <Label fx:id="lblError"
+           textFill="red"
+           style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+
+    <!-- Buttons -->
+    <!-- Buttons -->
+    <VBox spacing="12.0">
+        <padding>
+            <Insets top="10" right="0" bottom="0" left="0"/>
+        </padding>
+
+        <Button fx:id="btnLogin"
+                prefHeight="50.0" maxWidth="Infinity"
+                text="ĐĂNG NHẬP"
+                style="-fx-background-color: linear-gradient(to right, #FF6600, #ff8533);
+                       -fx-text-fill: white;
+                       -fx-font-size: 16px;
+                       -fx-font-weight: bold;
+                       -fx-background-radius: 12;
+                       -fx-cursor: hand;
+                       -fx-letter-spacing: 1.5;">
+            <effect>
+                <DropShadow radius="8" offsetY="3" color="#FF660040"/>
+            </effect>
+        </Button>
+
+        <Button fx:id="btnCancel"
+                prefHeight="50.0" maxWidth="Infinity"
+                text="HỦY BỎ"
+                style="-fx-background-color: transparent;
+                       -fx-text-fill: #6c757d;
+                       -fx-border-color: #dee2e6;
+                       -fx-border-width: 1.5;
+                       -fx-font-size: 15px;
+                       -fx-font-weight: 600;
+                       -fx-background-radius: 12;
+                       -fx-border-radius: 12;
+                       -fx-cursor: hand;
+                       -fx-letter-spacing: 1.5;"/>
+    </VBox>
+</VBox>
